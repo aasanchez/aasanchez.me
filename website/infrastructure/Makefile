@@ -2,9 +2,10 @@ export PROJECT_ID=24996431
 export GITLAB_PASSWORD=${GITLAB_ACCESS_TOKEN}
 export GITLAB_USERNAME=aasanchez
 export TF_ADDRESS=https://gitlab.com/api/v4/projects/${PROJECT_ID}/terraform/state/website
-export TF_VAR_AWS_ACCESS_KEY=$(shell aws configure get default.aws_secret_key_id)
+export TF_VAR_AWS_ACCESS_KEY=$(shell aws configure get default.aws_access_key_id)
 export TF_VAR_AWS_SECRET_KEY=$(shell aws configure get default.aws_secret_access_key)
 CURRENT_DIR ?= ../..
+SHELL := /bin/bash
 
 
 ifneq (,$(findstring xterm,${TERM}))
@@ -37,7 +38,7 @@ help:
 
 .PHONY: bootstrap
 bootstrap: ## is used solely for fulfilling dependencies of the project
-	@echo "website: ${RED}boostrap${RESET}"
+	@echo "website: ${RED}bootstrap${RESET}"
 	@source $(CURRENT_DIR)/scripts/terraform.sh && terraformInit "$(CURRENT_DIR)/website/infrastructure"
 
 .PHONY: server
@@ -50,9 +51,9 @@ test: bootstrap ## is used to run the test suite of the application
 	@terraform validate
 
 .PHONY: clean
-clean: ## is used to reset the infrastructure o an inditial state
+clean: ## is used to reset the infrastructure to an initial state
 	@rm -rf .terraform/
 
 .PHONY: destroy
-destroy: ## is used to reset the infrastructure o an inditial state
-	@terraform destroy -force
+destroy: ## is used to destroy the infrastructure
+	@terraform destroy -auto-approve

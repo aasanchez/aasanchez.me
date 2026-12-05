@@ -53,5 +53,5 @@ destroy: ## is used to destroy your application
 	cd website/infrastructure && $(MAKE) destroy
 
 .PHONY: clean
-clean: ## is used to reset the infrastructure o an inditial state
-	@echo "is used to reset the infrastructure o an inditial state"
+clean: ## is used to reset the infrastructure to an initial state
+	@echo "is used to reset the infrastructure to an initial state"
