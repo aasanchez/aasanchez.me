@@ -1,5 +1,7 @@
 # aasanchez.me
 
+> **Moved.** The site now lives in [aasanchez/aasanchez](https://github.com/aasanchez/aasanchez/tree/master/web), under `web/`. This repository is archived and no longer deployed.
+
 Personal CV site and blog, built with [Astro](https://astro.build/) and hosted on GitHub Pages.
 
 ## Run locally
